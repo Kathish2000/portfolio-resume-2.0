@@ -1,0 +1,338 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Home | My Portfolio{% endblock %}
+
+{% block content %}
+<div class="relative overflow-hidden">
+    
+    <!-- Hero Section -->
+    <div class="min-h-screen flex items-center justify-center relative">
+        <div class="z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <!-- Logo Top Left -->
+            <div class="absolute top-6 left-6 md:top-10 md:left-10 z-50">
+                <div class="w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300">
+                    <span class="text-xl md:text-2xl font-bold text-white">K</span>
+                </div>
+            </div>
+
+            <h1 class="text-5xl md:text-8xl font-extrabold text-white tracking-tight mb-6 opacity-0 transform translate-y-10" id="hero-title">
+                Hi, I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-purple-500 to-emerald-400 animate-gradient-x">Kathish Sudhakar</span>
+            </h1>
+            <div class="h-16 md:h-20 overflow-hidden relative"> <!-- Height constraint for typing stability -->
+                 <p class="text-xl md:text-3xl text-gray-300 max-w-3xl mx-auto opacity-0" id="hero-subtitle">
+                    Building <span id="typing-text" class="text-blue-400 font-bold"></span><span class="animate-pulse">|</span>
+                </p>
+            </div>
+            
+            <div class="mt-12 flex flex-col sm:flex-row justify-center gap-6 opacity-0 transform translate-y-10" id="hero-buttons">
+                <a href="{% url 'portfolio:projects' %}" class="group relative px-8 py-4 bg-blue-600 rounded-full text-white font-bold shadow-lg overflow-hidden transition-transform hover:scale-105">
+                    <span class="absolute inset-0 bg-white/20 group-hover:translate-x-full transition-transform duration-500 ease-out -translate-x-full skew-x-12"></span>
+                    <span class="relative">View My Work</span>
+                </a>
+                <a href="{% url 'portfolio:contact' %}" class="px-8 py-4 rounded-full bg-transparent border-2 border-emerald-400 text-emerald-400 hover:bg-emerald-400 hover:text-white font-bold transition-all duration-300 shadow-lg shadow-emerald-500/20 transform hover:scale-105 hover:shadow-emerald-500/40">
+                    Contact Me
+                </a>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 opacity-0" id="scroll-indicator">
+                <p class="text-xs text-gray-500 mb-2 uppercase tracking-widest">Scroll</p>
+                <div class="w-6 h-10 border-2 border-gray-600 rounded-full mx-auto flex justify-center p-1">
+                    <div class="w-1 h-2 bg-blue-400 rounded-full animate-bounce mt-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack Marquee -->
+    <div class="py-10 bg-gray-900/80 border-y border-gray-800 backdrop-blur-sm relative z-20 overflow-hidden">
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex overflow-hidden relative w-full">
+                <!-- Fade Gradients -->
+                <div class="absolute top-0 left-0 w-20 h-full bg-gradient-to-r from-gray-900 to-transparent z-10"></div>
+                <div class="absolute top-0 right-0 w-20 h-full bg-gradient-to-l from-gray-900 to-transparent z-10"></div>
+                
+                <!-- Inner Track -->
+                <div class="flex animate-marquee whitespace-nowrap gap-16 items-center">
+                    <!-- Set 1 -->
+                    {% for i in "12"|make_list %} <!-- Double loop for smooth infinite scroll -->
+                    
+                    <!-- Django -->
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M11.64 3.7c3.344 0 3.737-.057 5.253-1.747.886 1.706 1.157 5.093-.205 6.777-1.393 1.72-3.116 2.062-5.462 2.062h-2.18l-3.328 10.978h-2.88L6.878 3.7h4.762zm-.865 5.292c1.396.028 2.083-.173 2.502-1.305.152-.408.067-.804-.257-1.186-.324-.383-.807-.532-1.448-.448l-.797.104-.635 2.112 2.308.723z"/></svg>
+                        <span class="font-bold text-xl">Django</span>
+                    </div>
+                    
+                    <!-- Python -->
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-2.91l.01-.2.04-.28.08-.32.12-.35.18-.37.26-.37.35-.35.46-.32.59-.28.73-.21.88-.13L14.25.18zm-6.1 4.56c-.22.25-.22.61 0 .86.22.25.58.25.8 0 .22-.25.22-.61 0-.86-.22-.25-.58-.25-.8 0zm15.75 12.65c.13.57.18 1.17.14 1.77-.04.58-.15 1.14-.32 1.67-.18.51-.43.98-.75 1.4-.29.39-.63.74-1.01 1.05-.36.27-.77.49-1.21.64-.44.15-.92.23-1.4.24-.49 0-.97-.08-1.44-.22-.45-.14-.88-.34-1.27-.6-.39-.24-.74-.54-1.05-.89-.3-.32-.57-.69-.79-1.08-.22-.38-.39-.8-.51-1.22l-1.63-6.26h8.17v2.91l-.01.2-.04.28-.08.32-.12.35-.18.37-.26.37-.35.35-.46.32-.59.28-.73.21-.88.13-.88.06h-4.32l-.64-.04-.54-.11-.47-.19-.4-.26-.34-.34-.29-.42-.23-.5-.18-.58-.1-.66-.05-.74.02-.2v-3.06h5.45l.21.03.28.07.32.12.35.18.36.26.36.36.35.46.32.59.28.73.21.88.14 1.05.05 1.23-.06 1.22-.16 1.04-.24.87-.32.71-.36.57-.4.44-.42.33-.42.24-.4.16-.36.1-.32.05-.24.01h-.16l-.06.01zm-3.5-3.37c.22-.25.58-.25.8 0 .22.25.22.61 0 .86-.22.25-.58.25-.8 0-.22-.25-.22-.61 0-.86z"/></svg>
+                        <span class="font-bold text-xl">Python</span>
+                    </div>
+
+                    <!-- React -->
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.6c-2.65 0-4.8-5.37-4.8-12s2.15-12 4.8-12 4.8 5.37 4.8 12-2.15 12-4.8 12zm-3.8-2.6c1 1.6 2.3 2.6 3.8 2.6s2.8-1 3.8-2.6c-1.3-1-2.6-2.5-3.8-4-1.2 1.5-2.5 3-3.8 4zm8.6-1.5c1.4-1.9 2.2-4.1 2.2-6.5v-.2c-1.4 1.2-2.9 2.2-4.6 3 1 .9 1.8 2.2 2.4 3.7zM12 2.4C10.5 2.4 9.2 3.4 8.2 5c1.3-1.6 2.6-3 3.8-4 1.2 1 2.5 2.4 3.8 4-1-1.6-2.3-2.6-3.8-2.6zm-6.2 3.8c.6-1.4 1.4-2.7 2.4-3.7-1.7.7-3.2 1.8-4.6 3v.2c1.4 1.1 2.9 2 4.6 3-1-1-1.8-2.2-2.4-3.5zm-2.6 5.8c0-2.3.8-4.5 2.2-6.4-.6 1.3-1 2.7-1 4.2 0 1.5.4 2.9 1 4.2-1.4-1.9-2.2-4.1-2.2-6.4v-2c0-1.8.5-3.5 1.3-5 1.3 1.2 2.7 2.1 4.2 2.8-2.3.9-4.2 2.3-5.5 4.2zm17.6-2c1.4 1.9 2.2 4.1 2.2 6.4v2c0 1.8-.5 3.5-1.3 5-1.3-1.2-2.7-2.1-4.2-2.8 2.3-.9 4.2-2.3 5.5-4.2 0-2.3-.8-4.5-2.2-6.4.6 1.3 1 2.7 1 4.2 0 1.5-.4 2.9-1 4.2zM9.6 11.6c.9.5 1.8.8 2.4.8.6 0 1.5-.3 2.4-.8-1-1.5-1.9-3.2-2.4-5.1-.5 1.9-1.4 3.6-2.4 5.1z"/></svg>
+                        <span class="font-bold text-xl">React</span>
+                    </div>
+
+                    <!-- Tailwind -->
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z"/></svg>
+                        <span class="font-bold text-xl">Tailwind</span>
+                    </div>
+
+                    <!-- PostgreSQL -->
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm0 2.22c2.023 0 3.91.637 5.462 1.713L12 11.234 6.538 3.933A9.75 9.75 0 0 1 12 2.22zM2.51 9.923l6.552 4.793-6.84 5A9.75 9.75 0 0 1 2.51 9.923zm9.49 11.857c-2.023 0-3.91-.637-5.462-1.713L12 12.766l5.462 7.301A9.75 9.75 0 0 1 12 21.78zm7.492-4.557l-6.552-4.793 6.84-5a9.75 9.75 0 0 1-.288 9.793z"/></svg>
+                        <span class="font-bold text-xl">PostgreSQL</span>
+                    </div>
+
+                    <!-- Git -->
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M22.68 10.3l-8.98-8.97c-.6-.6-1.57-.6-2.17 0l-10.23 10.23c-.6.6-.6 1.57 0 2.17l8.97 8.97c.3.3.69.45 1.09.45s.79-.15 1.09-.45l10.23-10.23c.6-.6.6-1.57 0-2.17zm-9.33 6.13c-.8.8-2.09.8-2.88 0s-.8-2.09 0-2.88 2.09-.8 2.88 0 .8 2.09 0 2.88z"/></svg>
+                         <span class="font-bold text-xl">Git</span>
+                    </div>
+
+                    <!-- Three.js -->
+                    <div class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M5.445 12l6.555-3.795L18.555 12 12 15.795 5.445 12zM12 4.41L6.37 7.64 12 10.87l5.63-3.23L12 4.41zm0 15.18l5.63-3.23L12 13.13l-5.63 3.23L12 19.59zM4.65 8.65L3.5 8l8.5-4.88 8.5 4.88-1.15.65L12 4.89 4.65 8.65zM4.65 15.35L12 19.11l7.35-3.76 1.15.65L12 20.88l-8.5-4.88 1.15-.65zM2.87 9.1L2 9.6v4.8l.87.5L12 19.98l9.13-5.08.87-.5V9.6l-.87-.5L12 4.02 2.87 9.1z"/></svg>
+                         <span class="font-bold text-xl">Three.js</span>
+                    </div>
+                    
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="py-24 bg-gray-900/40 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 opacity-0" id="services-header">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">What I Do</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="services-grid">
+                <!-- Service 1 -->
+                <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 hover:border-blue-500/50 transition-all hover:bg-gray-800 hover:-translate-y-2 duration-300 shadow-xl opacity-0 translate-y-10 service-card">
+                    <div class="w-14 h-14 bg-blue-900/30 rounded-xl flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Frontend Development</h3>
+                    <p class="text-gray-400 leading-relaxed">Crafting responsive, interactive, and pixel-perfect user interfaces using modern frameworks like React, Vue, and Tailwind CSS.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 hover:border-purple-500/50 transition-all hover:bg-gray-800 hover:-translate-y-2 duration-300 shadow-xl opacity-0 translate-y-10 service-card">
+                    <div class="w-14 h-14 bg-purple-900/30 rounded-xl flex items-center justify-center text-purple-400 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Backend Development</h3>
+                    <p class="text-gray-400 leading-relaxed">Building robust, scalable server-side logic, RESTful APIs, and database architectures using Django, Node.js, and PostgreSQL.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-gray-800/50 p-8 rounded-2xl border border-gray-700 hover:border-emerald-500/50 transition-all hover:bg-gray-800 hover:-translate-y-2 duration-300 shadow-xl opacity-0 translate-y-10 service-card">
+                    <div class="w-14 h-14 bg-emerald-900/30 rounded-xl flex items-center justify-center text-emerald-400 mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">UI/UX Design</h3>
+                    <p class="text-gray-400 leading-relaxed">Designing intuitive and aesthetically pleasing user experiences that drive engagement and satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Projects Preview (Dummy Content) -->
+    <div class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 opacity-0" id="projects-header">
+                <div>
+                     <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Featured Work</h2>
+                     <p class="text-gray-400 max-w-xl">A selection of my recent projects. Check out the projects page for more.</p>
+                </div>
+                <a href="{% url 'portfolio:projects' %}" class="hidden md:flex items-center gap-2 text-blue-400 hover:text-white transition-colors mt-4 md:mt-0 group">
+                    View All Projects 
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Project Card 1 (Dummy) -->
+                <div class="group relative overflow-hidden rounded-2xl aspect-video bg-gray-800 border border-gray-700 shadow-2xl opacity-0 scale-95 project-preview-card cursor-pointer">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent z-10"></div>
+                     <!-- Placeholder for image -->
+                    <div class="absolute inset-0 bg-blue-900/20 group-hover:bg-blue-900/10 transition-colors duration-500">
+                         <!-- You can replace this svg with actual project images later -->
+                        <svg class="w-full h-full text-gray-700 opacity-20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    
+                    <div class="absolute bottom-0 left-0 p-8 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                        <span class="inline-block px-3 py-1 bg-blue-600/80 backdrop-blur-md text-white text-xs font-bold rounded-full mb-3">E-Commerce</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Neon Marketplace</h3>
+                        <p class="text-gray-300 line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">A full-featured NFT marketplace built with Django and React, featuring real-time bidding and auctions.</p>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 (Dummy) -->
+                <div class="group relative overflow-hidden rounded-2xl aspect-video bg-gray-800 border border-gray-700 shadow-2xl opacity-0 scale-95 project-preview-card cursor-pointer">
+                     <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-purple-900/20 group-hover:bg-purple-900/10 transition-colors duration-500">
+                         <svg class="w-full h-full text-gray-700 opacity-20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    
+                    <div class="absolute bottom-0 left-0 p-8 z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                         <span class="inline-block px-3 py-1 bg-purple-600/80 backdrop-blur-md text-white text-xs font-bold rounded-full mb-3">SaaS Platform</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Analytics Dashboard</h3>
+                        <p class="text-gray-300 line-clamp-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Real-time data visualization dashboard for tracking social media metrics across multiple platforms.</p>
+                    </div>
+                </div>
+            </div>
+            
+             <div class="mt-8 text-center md:hidden">
+                <a href="{% url 'portfolio:projects' %}" class="inline-flex items-center gap-2 text-blue-400 hover:text-white transition-colors">
+                    View All Projects 
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- CTA Section -->
+    <div class="py-24 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-blue-600/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-emerald-600/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl md:text-6xl font-black text-white mb-8 leading-tight opacity-0 scale-90" id="cta-title">
+                Ready to bring your <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">vision to life?</span>
+            </h2>
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto opacity-0" id="cta-text">
+                I'm currently available for freelance projects and open to new opportunities. Let's create something amazing together.
+            </p>
+            <div class="opacity-0" id="cta-button">
+                 <a href="{% url 'portfolio:contact' %}" class="inline-block px-10 py-5 bg-white text-gray-900 rounded-full font-bold hover:bg-gray-100 transition-colors shadow-2xl hover:scale-105 transform duration-300">
+                    Let's Chat
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script type="module">
+    import { animate, stagger, inView } from "https://cdn.jsdelivr.net/npm/motion@10.18.0/+esm";
+    
+    // 1. Hero Animations
+    animate("#hero-title", { opacity: 1, y: 0 }, { duration: 1, easing: "ease-out" });
+    animate("#hero-subtitle", { opacity: 1, y: 0 }, { duration: 1, delay: 0.3, easing: "ease-out" });
+    animate("#hero-buttons", { opacity: 1, y: 0 }, { duration: 1, delay: 0.6, easing: "ease-out" });
+    animate("#scroll-indicator", { opacity: 1 }, { duration: 1, delay: 1.5, easing: "ease-in" });
+
+    // Typing Effect
+    const words = ["Web Applications.", "User Interfaces.", "Digital Experiences.", "Robust Backends."];
+    let i = 0;
+    let timer;
+
+    function typeWriter() {
+        const speed = 100;
+        const textElement = document.getElementById("typing-text");
+        const currentWord = words[i % words.length];
+        
+        if (!textElement) return; // Guard clause
+
+        // Typing loop not implemented for simplicity in this artifact to prevent complexity
+        // Instead, let's just cycle words with CSS animation logic or simple JS replacement
+        // For a true typing effect, we'd need a recursive function.
+        
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function type() {
+            const current = i % words.length;
+            const fullTxt = words[current];
+            
+            if (isDeleting) {
+                textElement.innerText = fullTxt.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.innerText = fullTxt.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typeSpeed = 100;
+            
+            if (isDeleting) {
+                typeSpeed /= 2;
+            }
+            
+            if (!isDeleting && charIndex === fullTxt.length) {
+                typeSpeed = 2000; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                i++;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(type, typeSpeed);
+        }
+        
+        type();
+    }
+    
+    // Start typing on load
+    typeWriter();
+
+
+    // 2. Services Section Animation
+    inView("#services-header", ({ target }) => {
+        animate(target, { opacity: 1 }, { duration: 0.8 });
+    }, { margin: "-100px" });
+
+    inView("#services-grid", ({ target }) => {
+        animate(".service-card", { opacity: [0, 1], y: [50, 0] }, { 
+            duration: 0.8, 
+            delay: stagger(0.2) 
+        });
+    }, { margin: "-100px" });
+
+    // 3. Featured Projects Animation
+    inView("#projects-header", ({ target }) => {
+        animate(target, { opacity: 1 }, { duration: 0.8 });
+    }, { margin: "-100px" });
+
+    inView(".project-preview-card", ({ target }) => {
+        animate(target, { opacity: [0, 1], scale: [0.9, 1] }, { duration: 0.8 });
+    });
+
+    // 4. CTA Animation
+    inView("#cta-title", ({ target }) => {
+        animate(target, { opacity: 1, scale: 1 }, { duration: 0.8 });
+    });
+    
+    inView("#cta-text", ({ target }) => {
+        animate(target, { opacity: 1 }, { duration: 0.8, delay: 0.3 });
+    });
+    
+    inView("#cta-button", ({ target }) => {
+        animate(target, { opacity: 1, y: [20, 0] }, { duration: 0.8, delay: 0.5 });
+    });
+
+</script>
+{% endblock %}
